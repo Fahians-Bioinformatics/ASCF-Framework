@@ -1,4 +1,4 @@
-function best = hynef_inner_ga(Y,K,m,opts)
+function best = ASCF_inner_ga(Y,K,m,opts)
 % Real/integer-coded GA over unique gene-index center chromosomes.
 n=size(Y,1); K=min(max(1,round(K)),n-1); pop=max(2,round(opts.innerPopulation)); gens=max(1,round(opts.innerGenerations));
 chrom=zeros(pop,K); fit=inf(pop,1); detail=cell(pop,1);
@@ -16,7 +16,7 @@ for g=1:gens
 end
 [best.fitness,idx]=min(fit); best.centerIndices=chrom(idx,:); best.centers=Y(best.centerIndices,:); best.membership=detail{idx}.U; best.metrics=detail{idx}.metrics; best.fcmInfo=detail{idx}.info;
  function [f,out]=score(ix)
-  [u,c,infoc]=hynef_fcm(Y,K,m,opts,Y(ix,:)); met=hynef_cluster_metrics(Y,u,c,m,opts); f=met.objective;
+  [u,c,infoc]=ASCF_fcm(Y,K,m,opts,Y(ix,:)); met=ASCF_cluster_metrics(Y,u,c,m,opts); f=met.objective;
   if ~isfinite(f), f=realmax/1e100; end; out=struct('U',u,'C',c,'metrics',met,'info',infoc);
  end
  function idx=selectParent(fv)
