@@ -1,9 +1,9 @@
-function M = hynef_cluster_metrics(X,U,C,m,opts)
+function M = ASCF_cluster_metrics(X,U,C,m,opts)
 % Cluster diagnostics using the manuscript objective and silhouette formula.
 % X: observations-by-features; U: clusters-by-observations; C: clusters-by-features.
 % Manuscript objective: J = sum_j sum_i U(j,i)^2 * ||X(i,:)-C(j,:)||_2.
 % Silhouette: s(i) = (b(i)-a(i))/max(a(i),b(i)); hard labels use max(U).
-if nargin<5 || isempty(opts), opts=hynef_default_options(); end
+if nargin<5 || isempty(opts), opts=ASCF_default_options(); end
 [n,~]=size(X); K=size(U,1);
 U=max(0,U); sums=sum(U,1); sums(sums<=0)=1;
 U=bsxfun(@rdivide,U,sums);
