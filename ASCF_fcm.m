@@ -1,6 +1,6 @@
-function [U,C,info] = hynef_fcm(X,K,m,opts,initialCenters)
+function [U,C,info] = ASCF_fcm(X,K,m,opts,initialCenters)
 % Toolbox-free fuzzy c-means; X is observations-by-features.
-if nargin<4 || isempty(opts), opts=hynef_default_options(); end
+if nargin<4 || isempty(opts), opts=ASCF_default_options(); end
 [n,d]=size(X); K=max(1,min([round(K),n])); m=max(1.01,double(m));
 if nargin<5 || isempty(initialCenters), ix=randperm(n,K); C=X(ix,:); else, C=initialCenters; end
 U=ones(K,n)/K; converged=false;
