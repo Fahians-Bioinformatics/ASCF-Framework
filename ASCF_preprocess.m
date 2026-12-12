@@ -1,4 +1,4 @@
-function [Z, names, info] = hynef_preprocess(X, geneNames)
+function [Z, names, info] = ASCF_preprocess(X, geneNames)
 % Impute gene medians, remove unusable genes, and z-standardize columns.
 if ~isnumeric(X) || ndims(X)~=2 || isempty(X), error('X must be a nonempty numeric samples-by-genes matrix.'); end
 X=double(X); [~,p]=size(X);
