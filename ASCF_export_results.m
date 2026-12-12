@@ -1,7 +1,7 @@
-function files = hynef_export_results(result,opts)
+function files = ASCF_export_results(result,opts)
 % Export hard/fuzzy assignments, module summaries, and complete MAT result.
-if nargin<2 || isempty(opts), opts=hynef_default_options(); end
-if ~isfield(opts,'outputDir') || isempty(opts.outputDir), opts.outputDir='HyNeF_results'; end
+if nargin<2 || isempty(opts), opts=ASCF_default_options(); end
+if ~isfield(opts,'outputDir') || isempty(opts.outputDir), opts.outputDir='ASCF_results'; end
 if ~exist(opts.outputDir,'dir'), mkdir(opts.outputDir); end
 U=result.membership; [K,N]=size(U); names=result.geneNames(:);
 if numel(names)~=N, names=arrayfun(@(i)sprintf('Gene%d',i),1:N,'UniformOutput',false)'; end
@@ -24,6 +24,6 @@ for k=1:K
 end
 summaryTable=table(moduleID,geneCount,avgMembership,tomDensity,meanConnectivity,'VariableNames',{'ModuleID','GeneCount','AvgMembership','TOM_Density','MeanIntramodularConnectivity'});
 f3=fullfile(opts.outputDir,'module_summary.csv'); writetable(summaryTable,f3);
-f4=fullfile(opts.outputDir,'hynef_results.mat'); save(f4,'result','-v7.3');
+f4=fullfile(opts.outputDir,'ASCF_results.mat'); save(f4,'result','-v7.3');
 files=struct('moduleAssignments',f1,'fuzzyMembership',f2,'moduleSummary',f3,'matFile',f4);
 end
