@@ -1,6 +1,6 @@
-function [bestResult,bestCandidate,history] = hynef_outer_ga(H_full,tom,opts)
+function [bestResult,bestCandidate,history] = ASCF_outer_ga(H_full,tom,opts)
 % Mixed integer/continuous GA for K, fuzzifier m, and latent dimension H.
-if nargin<3 || isempty(opts), opts=hynef_default_options(); end
+if nargin<3 || isempty(opts), opts=ASCF_default_options(); end
 cfg=opts.outerGA;
 kr=cfg.K_range; mr=cfg.m_range; hr=cfg.H_range;
 if size(H_full,1)<2, error('At least two genes are required by the outer GA.'); end
@@ -52,7 +52,7 @@ bestCandidate=decode(bestGene);
  end
  function c=decode(x), c=struct('K',round(x(1)),'m',x(2),'H',round(x(3))); end
  function [f,r]=evaluate(x)
-  try, r=hynef_evaluate_candidate(decode(x),H_full,tom,opts); f=r.fitness; if ~isfinite(f), f=realmax/1e100; end
+  try, r=ASCF_evaluate_candidate(decode(x),H_full,tom,opts); f=r.fitness; if ~isfinite(f), f=realmax/1e100; end
   catch, r=[]; f=realmax/1e100; end
  end
  function idx=tournament()
