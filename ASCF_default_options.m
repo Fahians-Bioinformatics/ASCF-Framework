@@ -1,6 +1,6 @@
-function opts = hynef_default_options()
-% Default options for the runnable HyNeF reference implementation.
-opts.seed=1; opts.outputDir='HyNeF_results'; opts.geneNames={};
+function opts = ASCF_default_options()
+% Default options for the runnable ASCF reference implementation.
+opts.seed=1; opts.outputDir='ASCF_results'; opts.geneNames={};
 opts.beta=6; opts.signedAdjacency=false; opts.correlationType='Pearson';
 opts.maxHiddenDim=16; opts.hiddenDimRange=[2 8]; opts.kRange=[2 8]; opts.mRange=[1.5 2.8];
 opts.outerPopulation=12; opts.outerGenerations=8;
