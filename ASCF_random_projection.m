@@ -1,4 +1,4 @@
-function [Y, model] = hynef_random_projection(T, maxDim, seed)
+function [Y, model] = ASCF_random_projection(T, maxDim, seed)
 % Fixed Gaussian nonlinear projection of TOM rows; returned model is reusable.
 if nargin<3, seed=1; end
 rng(seed,'twister'); n=size(T,1); mu=mean(T,1); sd=std(T,0,1); sd(sd<1e-12)=1;
